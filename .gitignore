@@ -1,0 +1,18 @@
+# Data and outputs
+data/
+results/
+
+# macOS metadata
+._*
+.DS_Store
+
+# Cluster / job logs
+slurm-*.out
+.nfs*
+
+# Tools
+.ipynb_checkpoints/
+__pycache__/
+.Rhistory
+.RData
+.Rproj.user/
