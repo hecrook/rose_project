@@ -16,14 +16,16 @@ mamba activate samtools
 
 # define bam and cram files
 cram=$1
-bam=$(basename $cram | grep -oP '^[^_]+_[^_]+').bam
+bam=$(basename $cram .cram).bam
+name=$(basename $cram | grep -oP ".*?(?=\.recal)")
+mkdir -p /data/rds/DMP/UCEC/EVOLIMMU/hcrook/rose_project/data/clean/bam/${name}
 fasta="${BASE_DIR}/data/reference/Homo_sapiens_assembly38.fasta"
 
 # CONVERT
 # -u specifies uncompressed output, the default of which is bam so no need for -b
 # -o is the output 
-samtools view -uo ${BASE_DIR}/data/clean/bam/${bam} -T $fasta $cram
+samtools view -uo /data/rds/DMP/UCEC/EVOLIMMU/hcrook/rose_project/data/clean/bam/${name}/${bam} -T $fasta $cram
 
 # Index bam files
 # bam files need to be indexed for input of sobdetector
-samtools index -bo ${BASE_DIR}/data/clean/bam/${bam}.bai ${BASE_DIR}/data/clean/bam/${bam}
+samtools index -bo /data/rds/DMP/UCEC/EVOLIMMU/hcrook/rose_project/data/clean/bam/${name}/${bam}.bai /data/rds/DMP/UCEC/EVOLIMMU/hcrook/rose_project/data/clean/bam/${name}/${bam}
